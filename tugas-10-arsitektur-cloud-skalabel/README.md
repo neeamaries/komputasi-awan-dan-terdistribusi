@@ -6,6 +6,21 @@
 
 Situs web tiket konser "TicketGo" **mogok total** karena tidak mampu menangani lonjakan **1 juta pengguna dalam 1 menit** saat penjualan tiket dibuka (fenomena *thundering herd*). Server tunggal mereka kehabisan koneksi dan CPU 100% dalam hitungan detik.
 
+## 1. Bukti Distribusi Beban & Perbandingan Horizontal Scaling (3 vs 4 Instance)
+
+Pengujian dilakukan menggunakan `load_test.py` dengan mengirimkan **300 request** secara konkuren (**concurrency = 30 thread**) ke Load Balancer Nginx (`http://localhost:8080/`).
+
+| Skenario | Jumlah Request per Instance | Total Request | Waktu Selesai |
+|---|---|---|---|
+| **3 Instance (`app1`–`app3`)** | `app1`: 100, `app2`: 100, `app3`: 100 | 300 request (0 error) | 0.61 detik |
+| **4 Instance (`app1`–`app4`)** | `app1`: 75, `app2`: 75, `app3`: 75, `app4`: 75 | 300 request (0 error) | 0.69 detik |
+
+**Analisis Perbandingan 3 vs 4 Instance:**
+1. **Distribusi Beban Merata (Round-Robin):** Pada konfigurasi 3 instance, Nginx membagi rata 300 request menjadi tepat **100 request per instance** (33,3% beban per server). Setelah dilakukan *scale-up* dengan menambahkan `app4`, beban kerja tiap instance turun menjadi **75 request per instance** (25% beban per server).
+2. **Dampak Penurunan Beban per Node:** Dengan berkurangnya jumlah request yang harus ditangani tiap container sebesar 25%, risiko satu container kehabisan koneksi atau mengalami *overload* saat lonjakan trafik (*thundering herd*) menjadi jauh lebih kecil.
+3. **Waktu Eksekusi:** Waktu total pada 3 instance (`0.61 detik`) dan 4 instance (`0.69 detik`) relatif setara karena seluruh container berjalan di satu mesin fisik (laptop) yang sama dan dibatasi oleh `CONCURRENCY = 30` pada klien penguji.
+
+
 ## Tugas Kelompok
 
 Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load Balancer** di depan **beberapa instance aplikasi identik**, lalu buktikan dengan load test sederhana bahwa distribusi beban benar-benar terjadi.
