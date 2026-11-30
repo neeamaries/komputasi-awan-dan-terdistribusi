@@ -32,12 +32,12 @@ def kirim_request():
             # with lock:
             #     hasil[instance_id] += 1
             if "instance:" in body:
-                    instance_id = body.split("instance:")[-1].strip()
-                else:
-                    instance_id = body
+                instance_id = body.split("instance:")[-1].strip()
+            else:
+                instance_id = body
                     
-                with lock:
-                    hasil[instance_id] += 1
+            with lock:
+                hasil[instance_id] += 1
         except Exception:
         with lock:
             hasil["ERROR"] += 1
