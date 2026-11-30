@@ -17,12 +17,13 @@ CONCURRENCY = 30
 
 hasil = Counter()
 lock = threading.Lock()
-
+semaphore = threading.Semaphore(CONCURRENCY)
 
 def kirim_request():
     # TODO 1: lakukan GET request ke TARGET_URL, baca body response
     # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
     # (Counter) dengan lock supaya thread-safe.
+    with semaphore:
     try:
         with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
             body = resp.read().decode()
@@ -30,8 +31,14 @@ def kirim_request():
             # yang kalian buat di app.py, lalu:
             # with lock:
             #     hasil[instance_id] += 1
-            pass
-    except Exception as e:
+            if "instance:" in body:
+                    instance_id = body.split("instance:")[-1].strip()
+                else:
+                    instance_id = body
+                    
+                with lock:
+                    hasil[instance_id] += 1
+        except Exception:
         with lock:
             hasil["ERROR"] += 1
 
