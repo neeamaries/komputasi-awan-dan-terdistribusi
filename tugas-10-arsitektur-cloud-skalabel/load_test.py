@@ -24,23 +24,23 @@ def kirim_request():
     # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
     # (Counter) dengan lock supaya thread-safe.
     with semaphore:
-    try:
-        with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
-            body = resp.read().decode()
-            # TODO 2: ekstrak instance_id dari `body` sesuai format response
-            # yang kalian buat di app.py, lalu:
-            # with lock:
-            #     hasil[instance_id] += 1
-            if "instance:" in body:
-                instance_id = body.split("instance:")[-1].strip()
-            else:
-                instance_id = body
+        try:
+            with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
+                body = resp.read().decode()
+                # TODO 2: ekstrak instance_id dari `body` sesuai format response
+                # yang kalian buat di app.py, lalu:
+                # with lock:
+                #     hasil[instance_id] += 1
+                if "instance:" in body:
+                    instance_id = body.split("instance:")[-1].strip()
+                else:
+                    instance_id = body
                     
-            with lock:
-                hasil[instance_id] += 1
+                with lock:
+                    hasil[instance_id] += 1
         except Exception:
-        with lock:
-            hasil["ERROR"] += 1
+            with lock:
+                hasil["ERROR"] += 1
 
 
 def main():
