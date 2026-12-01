@@ -28,11 +28,11 @@ Pengujian dilakukan menggunakan `load_test.py` dengan mengirimkan **300 request*
 |---|---|---|---|
 | **3 Instance (`app1`–`app3`)** | `app1`: 100, `app2`: 100, `app3`: 100 | 300 request (0 error) | 0.61 detik |
 | **4 Instance (`app1`–`app4`)** | `app1`: 75, `app2`: 75, `app3`: 75, `app4`: 75 | 300 request (0 error) | 0.69 detik |
-| **Vertical – 1 instance** | `app-vertical-scale`: 300 | 300 request (0 error) | 1.20 detik |
+| **Vertical – 1 instance** | `app-vertical-scale`: 300 | 300 request (0 error) | 1.45 detik |
 
 ### Analisis
 
-1. **Horizontal scaling lebih cepat pada kondisi yang sama.** Waktu selesai skenario vertical (1.20 detik) hampir **2× lebih lama** dibanding horizontal 3 instance (0.61 detik). Seluruh 300 request pada skenario vertical menumpuk di satu instance, sementara itu pada horizontal beban terbagi ke beberapa instance sehingga diproses paralel.
+1. **Horizontal scaling lebih cepat pada kondisi yang sama.** Waktu selesai skenario vertical (1.45 detik) **2× lebih lama** dibanding horizontal 3 instance (0.61 detik). Seluruh 300 request pada skenario vertical menumpuk di satu instance, sementara itu pada horizontal beban terbagi ke beberapa instance sehingga diproses paralel.
 2. **Menaikkan resource tidak otomatis menaikkan kapasitas.** Menambah `--cpus` dan `--memory` hanya membesarkan "wadah", dan tetap saja satu proses aplikasi tetap memiliki batas koneksi, thread, dan event loop sendiri. Satu instance tetap menjadi satu antrean yang harus dilewati semua request.
 3. **Single point of failure.** Pada vertical scaling, jika satu-satunya instance crash atau kehabisan koneksi, seluruh layanan mati total, persis seperti yang menimpa TicketGo. Pada horizontal scaling, jika satu instance gagal, Nginx masih bisa meneruskan request ke instance lain sehingga layanan hanya turun kapasitasnya, tidak mati total.
 4. **Vertical scaling punya batas atas fisik dan biaya.** Spesifikasi satu mesin tidak bisa dinaikkan tanpa batas, harganya naik tidak linier untuk mesin besar, dan umumnya perlu *restart* saat resource diubah (downtime). Horizontal scaling bisa ditambah selama dibutuhkan dan murah karena memakai instance kecil.
