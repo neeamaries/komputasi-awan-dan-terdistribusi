@@ -40,6 +40,18 @@ Pengujian dilakukan menggunakan `load_test.py` dengan mengirimkan **300 request*
 
 ## 3. Keterbatasan Simulasi dibanding Auto-Scaling cloud
 
+Simulasi yang kami buat masih jauh berbeda dari auto-scaling cloud sungguhan seperti AWS Auto Scaling Group. Perbedaan paling jelas ada pada cara menambah instance. Di simulasi ini, saat ingin menambah `app4` kami harus mengedit `docker-compose.yml` dan `nginx.conf` sendiri, lalu menjalankan ulang container. Di cloud, hal itu dilakukan otomatis berdasarkan metrik seperti CPU atau jumlah request, tanpa ada orang yang perlu turun tangan.
+
+Selain itu, semua container kami berjalan di satu laptop yang sama, jadi CPU, RAM, dan jaringannya dipakai bersama. Karena itu menambah instance tidak benar-benar menambah kapasitas. Hal ini terlihat dari waktu selesai 3 instance (0.61 detik) dan 4 instance (0.69 detik) yang hampir sama. Di cloud, instance baru berjalan di server yang berbeda sehingga kapasitasnya memang bertambah.
+
+Skala pengujiannya juga jauh lebih kecil dari kondisi nyata. Kami hanya mengirim 300 request dengan 30 thread dari satu klien, padahal TicketGo menghadapi 1 juta pengguna dalam 1 menit. Load balancer-nya pun hanya satu container Nginx dengan daftar backend yang ditulis manual di `nginx.conf`, tanpa health check dan tanpa service discovery. Artinya, kalau Nginx mati, seluruh sistem ikut mati. Simulasi ini juga tidak mencakup scale-in (mematikan instance saat trafik sudah turun supaya hemat biaya), penyebaran ke beberapa zona ketersediaan, dan penggantian otomatis instance yang rusak.
+
+Supaya proses manual ini bisa menjadi otomatis, ada beberapa komponen yang dibutuhkan. Pertama, metric collector seperti Amazon CloudWatch atau Prometheus dengan cAdvisor, yang mengumpulkan data CPU, memori, jumlah request, dan latensi secara berkala. Kedua, auto-scaler seperti AWS Auto Scaling Group atau Kubernetes HPA, yang membandingkan data tersebut dengan aturan yang sudah ditentukan, misalnya menambah instance bila CPU di atas 70% dan menguranginya bila CPU di bawah 30%. Ketiga, orchestrator seperti Launch Template, Kubernetes, atau Docker Swarm, yang menjalankan keputusan auto-scaler dengan membuat atau menghapus instance dari template yang sama.
+
+Keempat, health check, yang memeriksa apakah setiap instance masih sehat sehingga instance yang bermasalah bisa dikeluarkan dari rotasi dan diganti. Kelima, service discovery seperti Target Group di AWS ALB atau Consul, yang mendaftarkan instance baru ke load balancer secara otomatis sehingga kita tidak perlu mengedit `nginx.conf` lagi. Terakhir, pengaturan cooldown serta batas minimum dan maksimum instance, agar jumlah instance tidak naik-turun terlalu sering dan biayanya tetap terkendali.
+
+Jika semua komponen itu ada, alurnya berjalan sendiri: metric collector membaca beban, auto-scaler menilainya, orchestrator membuat instance baru, instance yang lolos health check didaftarkan ke load balancer, lalu trafik terbagi ke instance tersebut. Saat beban turun, alurnya berjalan sebaliknya sehingga instance yang berlebih dimatikan.
+
 ## Tugas Kelompok
 
 Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load Balancer** di depan **beberapa instance aplikasi identik**, lalu buktikan dengan load test sederhana bahwa distribusi beban benar-benar terjadi.
