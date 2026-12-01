@@ -1,7 +1,7 @@
 # Jurnal Proses — Tugas 10
 
 ## Setup Nginx & multi-instance
-- Kendala saat konfigurasi upstream: ...
+- Kendala saat konfigurasi upstream: - (Tidak ada)
 
 ## Hasil Load Test Horizontal (3 instance)
 - Distribusi request per instance: Dari 300 request (concurrency 30), beban terbagi rata dengan algoritma round-robin Nginx yaitu `app1: 100 request`, `app2: 100 request`, dan `app3: 100 request` dengan waktu selesai `0.61 detik` tanpa error.
@@ -10,7 +10,7 @@
 - Distribusi request per instance: Setelah menambahkan service `app4` pada `docker-compose.yml` dan upstream `nginx.conf`, beban 300 request otomatis terbagi rata ke 4 instance yaitu `app1: 75 request`, `app2: 75 request`, `app3: 75 request`, dan `app4: 75 request` dengan waktu selesai `0.69 detik`. Beban per instance berkurang dari 100 menjadi 75 request.
 
 ## Hasil Vertical Scaling (1 instance besar)
-- Latensi/kegagalan dibanding horizontal: ...
+- Latensi/kegagalan dibanding horizontal: Dengan test yang sama pada Horizontal scaling (300 request 30 concurrency), dan menggunakan setup Nginx yang hampir sama (agar test apple to apple), Vertical Scaling melakukan proses `300 request` dengan `0 error` dan dengan waktu `1.20 detik`.
 
 ## Log Penggunaan AI (Level 2)
 
