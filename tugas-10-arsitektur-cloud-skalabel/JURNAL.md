@@ -10,7 +10,7 @@
 - Distribusi request per instance: Setelah menambahkan service `app4` pada `docker-compose.yml` dan upstream `nginx.conf`, beban 300 request otomatis terbagi rata ke 4 instance yaitu `app1: 75 request`, `app2: 75 request`, `app3: 75 request`, dan `app4: 75 request` dengan waktu selesai `0.69 detik`. Beban per instance berkurang dari 100 menjadi 75 request.
 
 ## Hasil Vertical Scaling (1 instance besar)
-- Latensi/kegagalan dibanding horizontal: Dengan test yang sama pada Horizontal scaling (300 request 30 concurrency), dan menggunakan setup Nginx yang hampir sama (agar test apple to apple), Vertical Scaling melakukan proses `300 request` dengan `0 error` dan dengan waktu `1.20 detik`.
+- Latensi/kegagalan dibanding horizontal: Dengan test yang sama pada Horizontal scaling (300 request 30 concurrency), dan menggunakan setup Nginx yang hampir sama (agar test apple to apple), Vertical Scaling melakukan proses `300 request` dengan `0 error` dan dengan waktu `1.45 detik`.
 
 ## Log Penggunaan AI (Level 2)
 
