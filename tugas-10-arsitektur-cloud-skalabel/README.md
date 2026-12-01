@@ -2,6 +2,13 @@
 
 **Materi terkait:** Workload Distribution, Resource Pooling, Dynamic/Horizontal/Vertical Scalability, Load Balancing.
 
+**Kelompok:** [Kelompok 5]
+| Nama | NIM | 
+| --- | --- |
+| Bethari Nevyta Amaries | 103072430016 |
+| Andi Athallah Radja Maliq Muhammad | 103072400034 |
+| Fathir Al Farih | 103072400002 |
+
 ## Studi Kasus
 
 Situs web tiket konser "TicketGo" **mogok total** karena tidak mampu menangani lonjakan **1 juta pengguna dalam 1 menit** saat penjualan tiket dibuka (fenomena *thundering herd*). Server tunggal mereka kehabisan koneksi dan CPU 100% dalam hitungan detik.

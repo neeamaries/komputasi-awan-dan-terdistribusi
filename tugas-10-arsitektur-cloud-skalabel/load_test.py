@@ -11,6 +11,7 @@ import threading
 import time
 from collections import Counter
 
+
 TARGET_URL = "http://localhost:8080/"
 TOTAL_REQUESTS = 300
 CONCURRENCY = 30

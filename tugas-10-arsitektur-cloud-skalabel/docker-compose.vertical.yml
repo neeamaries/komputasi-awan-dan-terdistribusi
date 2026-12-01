@@ -10,6 +10,7 @@ services:
           cpus: "2.0"
           memory: 1g
 
+
   nginx:
     image: nginx:alpine
     ports:
