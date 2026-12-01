@@ -12,6 +12,14 @@
 ## Hasil Vertical Scaling (1 instance besar)
 - Latensi/kegagalan dibanding horizontal: Dengan test yang sama pada Horizontal scaling (300 request 30 concurrency), dan menggunakan setup Nginx yang hampir sama (agar test apple to apple), Vertical Scaling melakukan proses `300 request` dengan `0 error` dan dengan waktu `1.45 detik`.
 
+## Skenario Satu Instance Dimatikan Saat Load Test
+- Setup: 4 instance + Nginx, load test 5000 request (concurrency 30). Saat tes berjalan, `app2` dimatikan dengan `docker compose stop app2`.
+- Hasil saat `app2` dimatikan di tengah tes: app1:1422, app2:735, app3:1421, app4:1422 | ERROR:0 | 10.01 detik.
+- Hasil saat `app2` tetap mati: app1:1667, app3:1666, app4:1667 | ERROR:0 | 9.77 detik. Nginx membagi beban ke 3 instance yang hidup.
+- Hasil setelah `app2` dinyalakan lagi: app1:1252, app2:1243, app3:1253, app4:1252 | ERROR:0 | 9.28 detik. Beban kembali merata.
+- Observasi: Satu instance mati tidak membuat layanan down dan tidak ada request gagal. Hanya kapasitas yang turun. Berbeda dengan vertical scaling yang single point of failure.
+- Bukti: `bukti/instance-mati-saat-load-test.jpg`, `bukti/instance-mati-tetap-mati.jpg`, `bukti/instance-hidup-lagi.png`
+
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
