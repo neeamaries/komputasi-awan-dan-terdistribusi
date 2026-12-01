@@ -1,0 +1,20 @@
+services:
+  app-vertical-scale:
+    build: ./app
+    environment:
+      - INSTANCE_ID=app-vertical-scale
+      - PORT=8000
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1g
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.vertical.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app-vertical-scale

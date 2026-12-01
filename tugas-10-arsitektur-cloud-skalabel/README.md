@@ -20,6 +20,9 @@ Pengujian dilakukan menggunakan `load_test.py` dengan mengirimkan **300 request*
 2. **Dampak Penurunan Beban per Node:** Dengan berkurangnya jumlah request yang harus ditangani tiap container sebesar 25%, risiko satu container kehabisan koneksi atau mengalami *overload* saat lonjakan trafik (*thundering herd*) menjadi jauh lebih kecil.
 3. **Waktu Eksekusi:** Waktu total pada 3 instance (`0.61 detik`) dan 4 instance (`0.69 detik`) relatif setara karena seluruh container berjalan di satu mesin fisik (laptop) yang sama dan dibatasi oleh `CONCURRENCY = 30` pada klien penguji.
 
+## 2. Perbandingan hasil Horizontal Scaling vs Vertical Scaling
+
+## 3. Keterbatasan Simulasi dibanding Auto-Scaling cloud
 
 ## Tugas Kelompok
 
