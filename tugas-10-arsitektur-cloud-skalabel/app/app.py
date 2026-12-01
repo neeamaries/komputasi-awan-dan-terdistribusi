@@ -7,6 +7,7 @@ import os
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+
 # TODO 1: ambil ID instance dari environment variable "INSTANCE_ID"
 # (akan di-set berbeda per service di docker-compose.yml).
 INSTANCE_ID = os.environ.get("INSTANCE_ID", "__BELUM_DI_SET__")
