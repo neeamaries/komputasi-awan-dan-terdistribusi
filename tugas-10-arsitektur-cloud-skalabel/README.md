@@ -52,6 +52,14 @@ Keempat, health check, yang memeriksa apakah setiap instance masih sehat sehingg
 
 Jika semua komponen itu ada, alurnya berjalan sendiri: metric collector membaca beban, auto-scaler menilainya, orchestrator membuat instance baru, instance yang lolos health check didaftarkan ke load balancer, lalu trafik terbagi ke instance tersebut. Saat beban turun, alurnya berjalan sebaliknya sehingga instance yang berlebih dimatikan.
 
+## 4 .  Skenario Satu Instance Dimatikan Saat Load Test
+- Setup: 4 instance (`app1`–`app4`) + Nginx, load test 5000 request dengan concurrency 30 (jumlah request dinaikkan sementara dari 300 supaya sempat mematikan instance di tengah tes). Saat load test berjalan, `app2` dimatikan dengan `docker compose stop app2` dari terminal lain.
+- Hasil saat `app2` dimatikan di tengah tes: `app1: 1422`, `app2: 735`, `app3: 1421`, `app4: 1422`, selesai dalam `10.01 detik`, `ERROR: 0`. Total 5000 request. `app2` hanya sempat menangani 735 request sebelum mati, sedangkan instance lain menerima lebih banyak dari jatah normal (sekitar 1250).
+- Hasil saat `app2` tetap mati: `app1: 1667`, `app3: 1666`, `app4: 1667`, selesai dalam `9.77 detik`, `ERROR: 0`. Nginx tidak lagi mengirim request ke `app2` dan membagi rata ke tiga instance yang hidup.
+- Hasil setelah `app2` dinyalakan lagi dengan `docker compose start app2`: `app1: 1252`, `app2: 1243`, `app3: 1253`, `app4: 1252`, selesai dalam `9.28 detik`, `ERROR: 0`. `app2` kembali menerima request dan beban kembali merata.
+- Kesimpulan: dalam percobaan ini kematian satu instance tidak membuat layanan mati dan tidak ada request yang gagal. Kapasitas hanya turun karena beban dialihkan ke instance lain. Ini berbeda dengan vertical scaling, di mana satu-satunya instance yang mati berarti layanan berhenti total.
+- Bukti: `bukti/instance-mati-saat-load-test.jpg`, `bukti/instance-mati-tetap-mati.jpg`, `bukti/instance-hidup-lagi.png`.
+
 ## Tugas Kelompok
 
 Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load Balancer** di depan **beberapa instance aplikasi identik**, lalu buktikan dengan load test sederhana bahwa distribusi beban benar-benar terjadi.
