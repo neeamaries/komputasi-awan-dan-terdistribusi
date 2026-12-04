@@ -1,0 +1,22 @@
+=== LOG PROVISIONING & CRON (/opt/provision/provision.log) ===
+2026-12-04 14:12:18 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-04 14:12:18 - Data sampel dibuat di /data/penting
+2026-12-04 14:12:18 - Script backup dibuat di /opt/provision/backup.sh
+2026-12-04 14:12:18 - [BACKUP] Berhasil mem-backup 3 file ke /data/backup/backup-20261204-141218
+2026-12-04 14:12:18 - Cron job aktif (/etc/cron.d/auto-backup) - backup otomatis berjalan setiap 1 menit
+2026-12-04 14:12:18 - Provisioning selesai
+2026-12-04 14:13:01 - [BACKUP] Berhasil mem-backup 3 file ke /data/backup/backup-20261204-141301
+2026-12-04 14:14:01 - [BACKUP] Berhasil mem-backup 3 file ke /data/backup/backup-20261204-141401
+
+=== ISI DIREKTORI BACKUP (/data/backup) ===
+total 20
+drwxr-xr-x 5 root root 4096 Dec  4 14:14 .
+drwxr-xr-x 4 root root 4096 Dec  4 14:12 ..
+drwxr-xr-x 2 root root 4096 Dec  4 14:12 backup-20261204-141218
+drwxr-xr-x 2 root root 4096 Dec  4 14:12 backup-20261204-141301
+drwxr-xr-x 2 root root 4096 Dec  4 14:12 backup-20261204-141401
+
+=== KONFIGURASI CRON (/etc/cron.d/auto-backup) ===
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+* * * * * root /opt/provision/backup.sh
