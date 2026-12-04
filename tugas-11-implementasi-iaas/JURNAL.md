@@ -4,7 +4,9 @@
 - Skenario dipilih & alasan: ...
 
 ## Kendala saat build/run
-- ...
+- Pada percobaan pertama, Docker tidak dapat terhubung ke Docker API karena Docker Desktop Linux Engine belum dijalankan. Kendala tersebut berhasil diatasi dengan menjalankan Docker Desktop. 
+- Proses build image yang membutuhkan waktu sekitar 289,7 detik karena Docker harus mengunduh base image Ubuntu 22.04 dan menginstall beberapa package yang dibutuhkan. 
+- Saat melakukan pengecekan tools, perintah cron dan rsync sempat dijalankan melalui Windows CMD sehingga tidak dapat dikenali. Kemudian pengecekan dilakukan melalui command docker exec agar dijalankan didalam container Linux.  
 
 ## Bukti otomasi berjalan
 - Ringkasan hasil (detail lengkap di folder bukti/): ...
