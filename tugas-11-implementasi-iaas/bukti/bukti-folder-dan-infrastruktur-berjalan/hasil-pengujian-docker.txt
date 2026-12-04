@@ -1,0 +1,44 @@
+IMAGE                                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+foodgo-custom-vm:latest                          48bc37b2b6d8        131MB         33.3MB   U    
+foodgo-order-sim:latest                          fc7e2d87f2e6        190MB         46.6MB        
+nginx:alpine                                     7fc0fb4af7bf        103MB         29.7MB   U    
+rabbitmq:3-management                            e582c0bc7766        392MB          118MB   U    
+tugas-10-arsitektur-cloud-skalabel-app1:latest   707bf9b3c323        177MB         43.3MB   U    
+tugas-10-arsitektur-cloud-skalabel-app2:latest   8b5504292425        177MB         43.3MB   U    
+tugas-10-arsitektur-cloud-skalabel-app3:latest   904ae7892d56        177MB         43.3MB   U    
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS     NAMES
+e3010ac78c55   foodgo-custom-vm   "./provision.sh"   15 minutes ago   Up 15 minutes             iaas-vm
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS     NAMES
+e3010ac78c55   foodgo-custom-vm   "./provision.sh"   15 minutes ago   Up 15 minutes             iaas-vm
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS     NAMES
+e3010ac78c55   foodgo-custom-vm   "./provision.sh"   15 minutes ago   Up 15 minutes             iaas-vm
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS     NAMES
+e3010ac78c55   foodgo-custom-vm   "./provision.sh"   15 minutes ago   Up 15 minutes             iaas-vm
+2026-12-04 13:07:52 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-04 13:07:52 - Data sampel dibuat di /data/penting
+2026-12-04 13:07:52 - Script backup dibuat di /opt/provision/backup.sh
+ * Starting periodic command scheduler cron
+   ...done.
+2026-12-04 13:07:52 - Cron job aktif (/etc/cron.d/auto-backup) - backup otomatis berjalan setiap 1 menit
+2026-12-04 13:07:52 - Provisioning selesai
+2026-12-04 13:07:52 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-04 13:07:52 - Data sampel dibuat di /data/penting
+2026-12-04 13:07:52 - Script backup dibuat di /opt/provision/backup.sh
+ * Starting periodic command scheduler cron
+   ...done.
+2026-12-04 13:07:52 - Cron job aktif (/etc/cron.d/auto-backup) - backup otomatis berjalan setiap 1 menit
+2026-12-04 13:07:52 - Provisioning selesai
+ * cron is running
+ * cron is running
+/usr/sbin/cron
+/usr/bin/rsync
+/usr/bin/curl
+/usr/sbin/cron
+/usr/bin/rsync
+/usr/bin/curl
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+* * * * * root /opt/provision/backup.sh
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+* * * * * root /opt/provision/backup.sh
