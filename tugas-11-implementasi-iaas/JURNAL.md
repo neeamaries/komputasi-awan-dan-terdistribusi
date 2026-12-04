@@ -1,7 +1,8 @@
 # Jurnal Proses — Tugas 11
 
 ## Pemilihan skenario otomasi
-- Skenario dipilih & alasan: ...
+- Skenario dipilih : Backup otomatis terjadwal (Scheduled Automatic Backup). 
+- Alasan : Skenario ini dipilih karena proses pencadangan data merupakan salah satu kebutuhan yang penting dalam pengelolaan infrastruktur. Dengan menggunakan Docker sebagai simulasi VM Linux, lingkungan yang dibutuhkan untuk menjalankan proses backup dapat dikonfigurasi secara otomatis melalui Dockerfile dan provision.sh. Proses backup yang dijadwalkan tersebut menggunakan cron setiap satu menit dalam pengujiannya. 
 
 ## Kendala saat build/run
 - Pada percobaan pertama, Docker tidak dapat terhubung ke Docker API karena Docker Desktop Linux Engine belum dijalankan. Kendala tersebut berhasil diatasi dengan menjalankan Docker Desktop. 
