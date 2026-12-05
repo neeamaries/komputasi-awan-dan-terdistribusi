@@ -70,7 +70,7 @@ SaaS (misalnya Google Workspace, Dropbox) adalah aplikasi jadi yang tinggal dipa
 ### Perbedaan Arsitektur
 
 - **VM (Virtual Machine)** berjalan di atas hypervisor (VirtualBox, KVM, atau Nitro pada AWS EC2). Setiap VM membawa guest OS lengkap dengan kernel sendiri dan hardware virtual (CPU, RAM, disk, NIC). Antar-VM terisolasi di level hardware virtual.
-- **Docker container** berjalan di atas container engine dan **berbagi kernel dengan host**. Isolasinya dibuat oleh fitur kernel Linux, yaitu namespaces (membatasi apa yang terlihat: proses, jaringan, filesystem) dan *cgroups* (membatasi resource: CPU, RAM).
+- **Docker container** berjalan di atas container engine dan berbagi kernel dengan host. Isolasinya dibuat oleh fitur kernel Linux, yaitu namespaces (membatasi apa yang terlihat: proses, jaringan, filesystem) dan *cgroups* (membatasi resource: CPU, RAM).
 
 ### Perbandingan
 
@@ -108,7 +108,42 @@ SaaS (misalnya Google Workspace, Dropbox) adalah aplikasi jadi yang tinggal dipa
 5. **Penyimpanan tidak persisten.** Dengan `docker run --rm`, semua data (hasil backup, log) hilang saat container berhenti. VM asli punya disk persisten yang bertahan setelah reboot.
 6. **Jaringan dan layanan cloud tidak tersimulasi.** Konsep seperti security group, IP publik, VPC, dan snapshot disk tidak ada pada simulasi ini.
 
+## 3. Estimasi Biaya Jika Di-deploy ke VM Cloud (AWS EC2)
 
+### Kebutuhan Instance
+
+Skenarionya backup otomatis: `rsync` menyalin folder `/data/penting` ke `/data/backup` setiap menit lewat `cron`. Proses `rsync` hanya aktif sebentar lalu idle, sehingga tidak membutuhkan CPU atau RAM besar. Spesifikasi yang kami kalkulasikan cukup
+
+- Instance: t3.micro (2 vCPU, 1 GiB RAM), keluarga burstable yang cocok untuk beban kerja ringan dan sesekali naik.
+- OS: Ubuntu 22.04 LTS, sama dengan base image `ubuntu:22.04` di Dockerfile, sehingga `provision.sh` dapat dipakai sebagai user data script tanpa perubahan berarti.
+- Storage: EBS gp3 20 GB, terdiri atas sistem operasi, folder data, dan ruang untuk hasil backup.
+- Jaringan: backup berjalan lokal di dalam VM, sehingga transfer data keluar internet hampir nol.
+
+### Estimasi Biaya Bulanan di Luar Free Tier
+
+Asumsi: 1 instance menyala 24/7 (730 jam per bulan), tarif on-demand region us-east-1 (N. Virginia), OS Linux.
+
+| Komponen | Dasar perhitungan | Biaya per bulan |
+|---|---|---|
+| EC2 t3.micro | $0,0104 x 730 jam | ± $7,59 |
+| EBS gp3 20 GB | $0,08 x 20 GB | $1,60 |
+| Public IPv4 | $0,005 x 730 jam | $3,65 |
+| Total | | ± $12,84 |
+
+Dengan kurs asumsi Rp18.000 per USD, totalnya sekitar Rp231.000 per bulan, atau sekitar $154 (± Rp2,77 juta) per tahun.
+
+Rincian tambahan:
+
+- Jika instance tidak membutuhkan IP publik (diakses lewat jaringan internal atau VPN), biaya IPv4 hilang dan totalnya turun menjadi sekitar $9,19 per bulan (± Rp165.000).
+- Data transfer keluar internet: tarifnya sekitar $0,09 per GB setelah 100 GB pertama per bulan gratis. Karena backup bersifat lokal, biaya ini mendekati nol.
+- Jika instance memakai CPU di atas baseline dalam waktu lama, ada biaya CPU credit tambahan $0,05 per vCPU-jam.
+
+### Sumber
+
+- AWS EC2 Free Tier: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html
+- Harga instance T3: https://aws.amazon.com/ec2/instance-types/t3/
+- Biaya EBS dan Public IPv4: https://builder.aws.com/content/3LDsf5ezW3S2b2Rzuau1pInbO9B
+  
 ## Struktur Submission
 
 ```
