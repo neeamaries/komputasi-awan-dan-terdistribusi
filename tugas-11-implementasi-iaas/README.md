@@ -38,6 +38,33 @@ docker run --rm -it foodgo-custom-vm
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
+## Hasil Analisis Kelompok
+
+## 1. Mengapa Skenario Ini Termasuk IaaS (Bukan PaaS/SaaS)
+
+Perusahaan dalam studi kasus membutuhkan **server Linux kustom** untuk menjalankan script otomasi internal (backup, pembersihan log, health check). Perusahaan sendiri yang menentukan OS-nya, memasang tools (cron, rsync, curl), menulis provision.sh, dan menjadwalkan job. Yang disediakan pihak lain hanya infrastruktur dasarnya: mesin, penyimpanan, dan jaringan. Pola pembagian tanggung jawab seperti ini adalah ciri **Infrastructure as a Service (IaaS)**.
+
+### Tanggung Jawab Service 
+
+| Lapisan | IaaS | PaaS | SaaS |
+|---|---|---|---|
+| Aplikasi / script otomasi (`provision.sh`, cron job) | Perusahaan | Perusahaan | Provider |
+| Data (isi folder backup, log) | Perusahaan | Perusahaan | Perusahaan |
+| Runtime & tools (`cron`, `rsync`, `curl`) | **Perusahaan** | Provider | Provider |
+| Sistem operasi (Ubuntu, patch, user, konfigurasi) | **Perusahaan** | Provider | Provider |
+| Virtualisasi (hypervisor) | Provider | Provider | Provider |
+| Server fisik, storage, jaringan | Provider | Provider | Provider |
+
+Pada IaaS, tanggung jawab perusahaan mencakup **OS ke atas**. Itu sebabnya kebutuhan "server kustom" cocok dengan IaaS.
+
+### Mengapa Bukan PaaS
+
+Pada PaaS (misalnya Heroku, Google App Engine, AWS Elastic Beanstalk), perusahaan hanya mengunggah kode aplikasi. OS dan runtime diatur provider, sehingga perusahaan tidak bisa memasang paket sembarang atau menjalankan `cron` dan `rsync` di level sistem. Kebutuhan akan kontrol penuh atas OS tidak terpenuhi.
+
+### Mengapa Bukan SaaS
+
+SaaS (misalnya Google Workspace, Dropbox) adalah aplikasi jadi yang tinggal dipakai. Perusahaan tidak dapat menjalankan script buatan sendiri di dalamnya. Skenario ini justru menuntut perusahaan menulis dan menjalankan otomasinya sendiri, jadi bukan SaaS.
+
 ## Struktur Submission
 
 ```
