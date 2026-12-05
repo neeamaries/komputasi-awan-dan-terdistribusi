@@ -65,6 +65,50 @@ Pada PaaS (misalnya Heroku, Google App Engine, AWS Elastic Beanstalk), perusahaa
 
 SaaS (misalnya Google Workspace, Dropbox) adalah aplikasi jadi yang tinggal dipakai. Perusahaan tidak dapat menjalankan script buatan sendiri di dalamnya. Skenario ini justru menuntut perusahaan menulis dan menjalankan otomasinya sendiri, jadi bukan SaaS.
 
+## 2. Docker Container vs VM
+
+### Perbedaan Arsitektur
+
+- **VM (Virtual Machine)** berjalan di atas hypervisor (VirtualBox, KVM, atau Nitro pada AWS EC2). Setiap VM membawa guest OS lengkap dengan kernel sendiri dan hardware virtual (CPU, RAM, disk, NIC). Antar-VM terisolasi di level hardware virtual.
+- **Docker container** berjalan di atas container engine dan **berbagi kernel dengan host**. Isolasinya dibuat oleh fitur kernel Linux, yaitu namespaces (membatasi apa yang terlihat: proses, jaringan, filesystem) dan *cgroups* (membatasi resource: CPU, RAM).
+
+### Perbandingan
+
+| Aspek | Docker Container | VM Sungguhan |
+|---|---|---|
+| Kernel | Berbagi kernel host | Kernel sendiri per VM |
+| Isolasi | Level proses | Level hardware virtual |
+| Overhead | Kecil, tidak ada guest OS terpisah | Besar, setiap VM menjalankan OS penuh |
+| Ukuran | Sekitar ratusan MB | Beberapa GB |
+| Waktu start | Detik | Menit |
+| Kepadatan | Ratusan container per host | Puluhan VM per host |
+| OS yang bisa dipakai | Harus kompatibel dengan kernel host (container Linux butuh kernel Linux) | Bebas (Linux, Windows, BSD, dll.) |
+| Init system | Umumnya tanpa systemd, satu proses utama | Boot penuh dengan systemd/init |
+| Penyimpanan | Efemeral secara default (hilang bila container dihapus) | Disk persisten (mis. EBS) |
+
+### Use Case
+
+**Container** cocok untuk
+- Microservices dan aplikasi stateless.
+- Pipeline CI/CD serta lingkungan development dan testing.
+- Scaling cepat dan deployment berulang yang konsisten.
+
+**VM** cocok untuk
+- Workload yang butuh isolasi keamanan kuat (multi-tenant, compliance).
+- Aplikasi yang butuh OS atau kernel berbeda atau khusus.
+- Server stateful yang berjalan lama dan butuh disk persisten.
+- Aplikasi legacy yang mengharapkan lingkungan server utuh.
+
+### Kapan Simulasi Docker Ini Tidak Cukup Merepresentasikan IaaS Asli
+
+1. **Perusahaan butuh kernel Linux kustom.** Container memakai kernel host, sehingga versi kernel, modul kernel, parameter `sysctl` tertentu, atau eBPF tidak bisa diubah bebas dari dalam container. Pada VM asli, kernel bisa diganti sepenuhnya.
+2. **Perusahaan butuh OS yang berbeda dari host.** Container Linux tidak bisa menjalankan Windows Server atau BSD. Pada IaaS asli, pilihan OS bebas. (Pada Docker Desktop di Windows, container Linux sebenarnya berjalan di dalam VM ringan seperti WSL2, jadi "kernel host" yang dibagi adalah kernel VM tersebut.)
+3. **Isolasi keamanan.** Celah pada kernel host bisa berdampak ke semua container. Isolasi hypervisor pada VM jauh lebih kuat, terutama untuk lingkungan multi-tenant.
+4. **Tidak ada boot penuh dan systemd.** Pada VM asli, `cron` berjalan sebagai service lewat systemd. Di container, `cron` harus dinyalakan manual oleh `provision.sh` dan prosesnya harus ditahan di foreground.
+5. **Penyimpanan tidak persisten.** Dengan `docker run --rm`, semua data (hasil backup, log) hilang saat container berhenti. VM asli punya disk persisten yang bertahan setelah reboot.
+6. **Jaringan dan layanan cloud tidak tersimulasi.** Konsep seperti security group, IP publik, VPC, dan snapshot disk tidak ada pada simulasi ini.
+
+
 ## Struktur Submission
 
 ```
