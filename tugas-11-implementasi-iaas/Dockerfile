@@ -12,6 +12,7 @@ WORKDIR /opt/provision
 COPY provision.sh .
 RUN chmod +x provision.sh
 
+
 # TODO 2: tentukan entrypoint yang menjalankan provision.sh saat container start
 # (simulasi user-data script yang jalan otomatis saat VM cloud pertama kali menyala).
 ENTRYPOINT ["./provision.sh"]
