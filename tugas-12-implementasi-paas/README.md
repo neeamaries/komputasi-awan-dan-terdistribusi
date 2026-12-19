@@ -20,9 +20,9 @@
 |---|---|---|
 | OS dan patching keamanan | ___ | ___ |
 | Instalasi web server | ___ | ___ |
-| Konfigurasi port | ___ | ___ |
+| Konfigurasi port | Menyesuaikan kode aplikasi agar menggunakan port dari environment variable PORT, dengan nilai default 5000 jika variabel tidak tersedia. | ___ |
 | TLS/HTTPS | ___ | ___ |
-| Kode aplikasi | ___ | ___ |
+| Kode aplikasi | Mengembangkan aplikasi Flask, melengkapi halaman utama yang menampilkan nama kelompok dan waktu server, serta membuat endpoint /health untuk memeriksa status aplikasi. | ___ |
 
 [Satu paragraf: kaitkan tabel ke Shared Responsibility.]
 
