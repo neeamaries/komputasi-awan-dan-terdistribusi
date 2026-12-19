@@ -2,6 +2,15 @@
 
 **Materi terkait:** Software as a Service (SaaS), Twelve-Factor App Methodology.
 
+**Kelompok:** [Kelompok 5]
+| Nama | NIM | 
+| --- | --- |
+| Bethari Nevyta Amaries | 103072430016 |
+| Andi Athallah Radja Maliq Muhammad | 103072400034 |
+| Fathir Al Farih | 103072400002 |
+
+## Ringkasan Hasil Audit
+
 ## Studi Kasus
 
 Aplikasi SaaS sering **rusak saat dipindahkan** dari laptop developer ke lingkungan produksi ("kerja di laptop saya, kok di server error?"). Penyebab paling umum: konfigurasi hardcoded, dependency tidak terkunci versinya, dan asumsi lingkungan lokal yang tidak berlaku di server.
