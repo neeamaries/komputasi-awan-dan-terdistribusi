@@ -2,6 +2,36 @@
 
 **Materi terkait:** Platform as a Service (PaaS).
 
+**Kelompok:** [Kelompok 5]
+| Nama | NIM | 
+| --- | --- |
+| Bethari Nevyta Amaries | 103072430016 |
+| Andi Athallah Radja Maliq Muhammad | 103072400034 |
+| Fathir Al Farih | 103072400002 |
+
+## 1. Link Aplikasi Aktif dan Screenshot
+- **URL publik:** [https://...]
+- **Platform:** [Render / PythonAnywhere]
+
+
+## 2. Tabel Tanggung Jawab Kami vs Platform
+
+| Aspek | Tanggung jawab kami | Tanggung jawab platform |
+|---|---|---|
+| OS dan patching keamanan | ___ | ___ |
+| Instalasi web server | ___ | ___ |
+| Konfigurasi port | ___ | ___ |
+| TLS/HTTPS | ___ | ___ |
+| Kode aplikasi | ___ | ___ |
+
+[Satu paragraf: kaitkan tabel ke Shared Responsibility.]
+
+
+## 3. Library OS Khusus yang Tidak Didukung PaaS
+[Apa yang terjadi bila aplikasi butuh library sistem operasi atau driver khusus yang
+tidak didukung platform, dan kapan IaaS atau kontainer custom (Tugas 11) lebih
+tepat dibanding PaaS.]
+
 ## Studi Kasus
 
 Pengembang FoodGo ingin fokus menulis **kode aplikasi Python** tanpa mau mengurus sistem operasi server, *patching* keamanan, atau konfigurasi web server — inilah nilai jual utama PaaS dibanding IaaS (Tugas 11).
