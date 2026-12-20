@@ -25,7 +25,11 @@ Dependency yang dipakai tetapi tidak dideklarasikan dan tidak dikunci versinya a
 Isi app/requirements.txt
 
 ```
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
 requests==2.32.3
+urllib3==2.8.1
 ```
 
 Versi dikunci dengan `==` (versi persis, bukan `>=` atau tanpa versi) agar semua lingkungan (laptop, CI, produksi) memasang versi yang sama. Pemasangan dilakukan di virtualenv agar terisolasi dari paket sistem:
@@ -40,11 +44,11 @@ fixed_app.py tetap memakai import requests, tetapi dependency-nya kini terdeklar
 
 ### Path hardcoded
 
-**Temuan:** `LOG_PATH = "/Users/developer-a/foodgo/logs/app.log"` hanya ada di
+**Temuan:** LOG_PATH = "/Users/developer-a/foodgo/logs/app.log" hanya ada di
 laptop developer A. Di server atau container, `open()` akan melempar
-`FileNotFoundError`.
+FileNotFoundError.
 
-**Perbaikan:** path dihapus, log ditulis ke stdout lewat modul `logging`
+**Perbaikan:** path dihapus, log ditulis ke stdout lewat modul logging
 sehingga tidak ada asumsi struktur folder lokal.
 
 
