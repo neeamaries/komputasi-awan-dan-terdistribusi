@@ -10,9 +10,33 @@
 
 ## Factor II — Dependencies
 
-Temuan: [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan:**
 
-Perbaikan: [tunjukkan isi requirements.txt yang kalian buat, dengan versi terkunci]
+Dependency yang dipakai tetapi tidak dideklarasikan dan tidak dikunci versinya adalah **`requests`**.
+
+- Di bad_app.py terdapat import requests, dan paket ini dipakai di fungsi kirim_notifikasi_pembayaran melalui requests.post(...).
+- Tidak ada requirements.txt atau manifest dependency lain (misalnya pyproject.toml atau Pipfile) yang mencantumkannya, sehingga kode mengasumsikan requests "sudah pasti ada" di sistem.
+- Versi tidak dikunci, sehingga versi requests di laptop developer dan di server bisa berbeda dan perilakunya tidak terprediksi.
+- Tidak ada isolasi lingkungan (virtualenv), sehingga paket bergantung pada Python global mesin.
+- Jika dijalankan di server baru yang bersih, aplikasi diperkirakan gagal dengan ModuleNotFoundError: No module named 'requests'.
+
+**Perbaikan:**
+
+Isi app/requirements.txt
+
+```
+requests==2.32.3
+```
+
+Versi dikunci dengan `==` (versi persis, bukan `>=` atau tanpa versi) agar semua lingkungan (laptop, CI, produksi) memasang versi yang sama. Pemasangan dilakukan di virtualenv agar terisolasi dari paket sistem:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+fixed_app.py tetap memakai import requests, tetapi dependency-nya kini terdeklarasi eksplisit dan terkunci, sesuai Factor II.
 
 
 ## Factor III — Config
