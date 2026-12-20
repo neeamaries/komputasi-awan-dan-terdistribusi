@@ -14,14 +14,6 @@
 - mencari tau apa yang di uji dan apa yang ditulis.
 - menganalisis kesalaham twelve factor yang kurang familiar
 
-## Review Silang
-- **Review pekerjaan Anggota A (`fixed_app.py` & audit Factor III):**
-  - `fixed_app.py` sudah membaca `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_API_URL` melalui `get_required_env()` dan langsung gagal dengan pesan jelas jika env var kosong (terverifikasi pada bukti `Bukti aplikasi tidak bisa run tanpa env.png`).
-  - Sudah ditambahkan `mask_url()` agar password pada `DATABASE_URL` tersensor (`***`) di log serta `timeout=10` pada `requests.post`.
-  - *Catatan koreksi di `AUDIT-TEMPLATE.md`:* penulisan `os.getnenv()` dirapikan menjadi `os.environ.get()`, serta ditambahkan alasan keamanan & portabilitas env var sesuai rubrik.
-- **Review pekerjaan Anggota B (`requirements.txt`, penghapusan `LOG_PATH`, & uji `venv`):**
-  - `app/requirements.txt` sudah mengunci versi persis (`==`) untuk `requests==2.32.3` beserta dependensi turunannya (`certifi`, `charset-normalizer`, `idna`, `urllib3`), dibuktikan dengan `Bukti pip freeze.png`.
-  - `LOG_PATH` sudah dihapus sepenuhnya dan diganti `setup_logging()` ke `sys.stdout`.
 
 ## Log Penggunaan AI (Level 2)
 

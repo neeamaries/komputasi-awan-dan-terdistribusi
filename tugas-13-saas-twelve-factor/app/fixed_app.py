@@ -10,6 +10,7 @@ import os
 import sys
 from urllib.parse import urlsplit
 
+
 import requests  # versi dikunci di requirements.txt
 
 logger = logging.getLogger("foodgo")
