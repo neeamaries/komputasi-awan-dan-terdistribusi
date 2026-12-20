@@ -61,9 +61,21 @@ sehingga tidak ada asumsi struktur folder lokal.
 **Temuan 1:** Terdapat konfigurasi yang hardcoded di dalam source code, yaitu `DATABASE_URL` yang berisikan alamat database berserta username dan juga passwordnya, `PAYMENT_API_KEY` yang berisikan dengan API key untuk pembayaran, dan URL payment gateway pada fungsi `kirim_notifikasi_pembayaran()`. Yang dimana hal ini memiliki risiko menyebabkan kebocoran informasi sensitif dan membuat aplikasi bergantung pada konfigurasi tertentu saja. 
 **Perbaikan 1:** Memindahkan konfigurasi tersebut ke environment variable menggunakan `os.getnenv()`, yaitu `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_API_URL`. Selain itu, ditambahkan validasi juga untuk memastikan bahwa konfigurasi wajib sudah diatur sebelum digunakan pada aplikasi. 
 
+**Perbaikan 1:** Memindahkan konfigurasi tersebut ke environment variable menggunakan `os.environ.get()` lewat fungsi `get_required_env()` dan `load_config()`, yaitu `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_API_URL`. Validasi *fail-fast* (`RuntimeError`) ditambahkan agar aplikasi langsung gagal dengan pesan jelas jika env var wajib belum diatur, serta fungsi `mask_url()` digunakan untuk menyamarkan password pada log.
+
 **Temuan 2:** Terdapat path lokal yang ditulis langsung pada variabel `LOG_PATH`, yaitu `/Users/developer-a/foodgo/logs/app.log`. Path tersebut bergantung pada struktur direktori dan sistem komputer developer sehingga belum tentu tersedia ketika aplikasi digunakan di lingkungan lain. 
-**Perbaikan 2:** Menghilangkan penggunaan `LOG_PATH` dan menggantinya dengan modul `logging` menggunakan `logging.basicConfig(level=logging.INFO)`. Dengan begitu, pencatatan log tidak lagi bergantung pada lokasi file tertentu di komputer developer dan dapat diarahkan melalui standard error. 
+
+**Perbaikan 2:** Menghilangkan penggunaan `LOG_PATH` dan menggantinya dengan modul `logging` pada fungsi `setup_logging()` menggunakan `logging.basicConfig(stream=sys.stdout, level=os.environ.get("LOG_LEVEL", "INFO").upper(), ...)`. Dengan begitu, log diarahkan ke `stdout` (sesuai Factor XI / container-friendly) dan `LOG_LEVEL` dapat diatur lewat environment variable tanpa bergantung pada folder lokal.
+
+**Mengapa Environment Variable Lebih Baik daripada Hardcoded:**
+1. **Keamanan & Pencegahan Kebocoran Kredensial:** Kredensial sensitif (`DATABASE_URL`, `PAYMENT_API_KEY`) terpisah dari kode sumber sehingga tidak ikut ter-commit ke Git. *Skenario gagal:* jika repository bersifat publik atau diakses pihak luar, kunci produksi (`sk_live_...`) dan password database di `bad_app.py` langsung bocor dan bisa disalahgunakan.
+2. **Isolasi Antar Lingkungan (*Many Deploys*):** Kode yang sama dapat dijalankan di lingkungan development, test, staging, maupun production hanya dengan mengganti nilai environment variable. *Skenario gagal:* jika URL database produksi ditulis hardcoded di kode, pengujian dari laptop developer berisiko membaca atau merusak data produksi yang sebenarnya.
+3. **Rotasi & Perubahan Konfigurasi Cepat:** Ketika API key diganti atau endpoint berpindah, cukup ubah env var di lingkungan server/container lalu restart tanpa perlu mengedit kode atau membuat commit baru.
 
 ## Ringkasan Perubahan di `fixed_app.py`
-
-[Daftar singkat semua perubahan dibanding `bad_app.py`]
+| Faktor Twelve-Factor | Pelanggaran di `bad_app.py` | Perbaikan di `fixed_app.py` & Repo | Bukti Terkait |
+|---|---|---|---|
+| **I — Codebase** | Kode bercampur dengan config/path lokal developer sehingga tidak siap di-deploy ke banyak lingkungan tanpa ubah kode | Satu codebase bersih (`fixed_app.py`) dilacak di Git; siap dipakai di banyak deploy hanya dengan mengganti env var | Commit history & `Aplikasi berjalan pada database test.png` |
+| **II — Dependencies** | `import requests` tidak dideklarasikan & versinya tidak dikunci; bergantung pada Python global | Membuat `app/requirements.txt` dengan versi terkunci (`==`) dan isolasi via `venv` | `Bukti pip freeze.png`, `Bukti dependency dari env.png` |
+| **III — Config** | `DATABASE_URL`, `PAYMENT_API_KEY`, dan URL payment gateway ditulis hardcoded di kode | Dipindah ke env var (`DATABASE_URL`, `PAYMENT_API_KEY`, `PAYMENT_API_URL`) via `get_required_env()` + validasi fail-fast dan `mask_url()` | `Bukti aplikasi tidak bisa run tanpa env.png`, `Aplikasi berjalan pada database test.png` |
+| **Path Lokal (Portabilitas)** | `LOG_PATH = "/Users/developer-a/foodgo/logs/app.log"` hardcoded ke mesin lokal | Dihapus; diganti `setup_logging()` yang menulis log ke `sys.stdout` lewat modul `logging` | `Aplikasi berjalan pada database test.png` |
