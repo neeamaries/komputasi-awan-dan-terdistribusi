@@ -1,10 +1,13 @@
 # Jurnal Proses — Tugas 13
 
 ## Proses audit
-- Pelanggaran yang ditemukan pertama kali vs yang baru ketemu setelah diskusi ulang: ...
+**Pelanggaran yang ditemukan pertama kali vs yang baru ketemu setelah diskusi ulang:** ...
 
 ## Proses perbaikan
-- Kendala saat membuat `fixed_app.py`: ...
+**Kendala saat membuat `fixed_app.py`:**
+- Memahami kode dan memahami venv, serta tujuan penulisan dari kode phyton.
+- mencari tau apa yang di uji dan apa yang ditulis.
+- menganalisis kesalaham twelve factor yang kurang familiar
 
 ## Log Penggunaan AI (Level 2)
 
