@@ -4,9 +4,13 @@
 
 ## Factor I — Codebase
 
-**Temuan:** [apakah ada masalah terkait satu codebase/version control di sini atau di alur kerja kelompok kalian sendiri?]
-
-**Perbaikan:** [...]
+**Temuan:** 
+- Pada `bad_app.py`, konfigurasi lingkungan (`DATABASE_URL` internal, `PAYMENT_API_KEY` live, dan `LOG_PATH` milik `developer-a`) menyatu langsung dengan kode aplikasi. Jika tim ingin menjalankan aplikasi di lingkungan berbeda (development, staging, production) tanpa memisahkan config, tim berisiko menduplikasi file atau membuat branch kode berbeda per lingkungan—yang melanggar prinsip *one codebase tracked in revision control, many deploys*.
+- Selain itu, `bad_app.py` tidak memiliki deklarasi dependency dan asumsi direktori lokal yang sama, sehingga satu codebase tidak dapat langsung di-deploy ulang secara konsisten ke beberapa lingkungan tanpa modifikasi kode.
+  
+**Perbaikan:** 
+- Memisahkan perbaikan ke `app/fixed_app.py` sementara `app/bad_app.py` dibiarkan utuh sebagai bukti *before*, lalu seluruh perubahan dilacak dalam satu repositori Git dengan alur commit bertahap per tanggung jawab anggota.
+- Dengan memindahkan konfigurasi ke environment variable dan mengunci dependency di `requirements.txt`, satu codebase `fixed_app.py` yang sama kini dapat di-deploy ke banyak lingkungan (dev, test, production) hanya dengan mengganti nilai environment variable tanpa mengubah kode sumber.
 
 ## Factor II — Dependencies
 
