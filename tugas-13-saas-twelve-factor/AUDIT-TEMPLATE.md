@@ -10,9 +10,31 @@
 
 ## Factor II — Dependencies
 
-**Temuan:** [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan:** `bad_app.py` mengimpor package pihak ketiga `requests` (baris 12) dan
+memakainya di `kirim_notifikasi_pembayaran()` lewat `requests.post(...)`. Namun
+dependency ini tidak dideklarasikan di manapun: tidak ada `requirements.txt` di
+folder `app/`, dan tidak ada versi yang dicantumkan. Komentar di baris yang sama
+bahkan mengakuinya ("dipakai tapi tidak pernah dicantumkan di file dependency
+manapun"). Aplikasi mengasumsikan `requests` "sudah pasti ada" di sistem.
+Modul `os`/`logging` bukan temuan karena standard library.
 
-**Perbaikan:** [tunjukkan isi `requirements.txt` yang kalian buat, dengan versi terkunci]
+Risiko:
+- Di server atau mesin baru tanpa `requests`, aplikasi gagal dengan
+  `ModuleNotFoundError` saat start.
+- Tanpa versi terkunci, `pip install requests` bisa mengambil versi berbeda
+  dari yang diuji developer, sehingga perilaku bisa berubah tanpa ada
+  perubahan kode.
+- Tanpa isolasi (virtual environment), package bisa bentrok dengan aplikasi
+  lain di sistem yang sama.
+
+**Perbaikan:** Dibuat `app/requirements.txt` dengan versi terkunci:
+
+    requests==<versi dari pip freeze>
+
+Dependency dipasang di virtual environment terisolasi
+(`python -m venv .venv` lalu `pip install -r app/requirements.txt`).
+Bukti: `bukti/<B1-pip-install.png>`.
+
 
 ## Factor III — Config
 
