@@ -2,12 +2,15 @@
 Tugas 13 - Contoh Aplikasi "Sesudah" Audit Twelve-Factor App
 
 Versi perbaikan dari bad_app.py
-Fokus perbaikan: Factor III - Config
+Semua konfigurasi dibaca dari environment variable.
 """
 
-import os
 import logging
-import requests
+import os
+import sys
+from urllib.parse import urlsplit
+
+import requests  # versi dikunci di requirements.txt
 
 # Konfigurasi diambil dari environment variable
 DATABASE_URL = os.getenv("DATABASE_URL")
