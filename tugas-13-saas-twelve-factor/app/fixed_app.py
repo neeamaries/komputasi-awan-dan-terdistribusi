@@ -12,40 +12,58 @@ from urllib.parse import urlsplit
 
 import requests  # versi dikunci di requirements.txt
 
-# Konfigurasi diambil dari environment variable
-DATABASE_URL = os.getenv("DATABASE_URL")
-PAYMENT_API_KEY = os.getenv("PAYMENT_API_KEY")
-PAYMENT_API_URL = os.getenv("PAYMENT_API_URL")
+logger = logging.getLogger("foodgo")
 
-# Validasi konfigurasi
-if not DATABASE_URL:
-    raise ValueError("DATABASE_URL belum diatur!")
 
-# Konfigurasi logging tanpa path lokal
-logging.basicConfig(level=logging.INFO)
+def get_required_env(name):
+    """Ambil env var wajib; gagal cepat dengan pesan jelas jika tidak ada."""
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(f"Environment variable '{name}' wajib diatur.")
+    return value
 
-def kirim_notifikasi_pembayaran(user_id, jumlah):
-    """Kirim notifikasi ke payment gateway eksternal (contoh saja)."""
 
-    if not PAYMENT_API_KEY:
-        raise ValueError("PAYMENT_API_KEY belum diatur!")
+def load_config():
+    return {
+        "database_url": get_required_env("DATABASE_URL"),
+        "payment_api_key": get_required_env("PAYMENT_API_KEY"),
+        "payment_api_url": get_required_env("PAYMENT_API_URL"),
+    }
 
-    if not PAYMENT_API_URL:
-        raise ValueError("PAYMENT_API_URL belum diatur!")
 
+def mask_url(url):
+    """Sembunyikan password dari URL agar aman ditampilkan di log."""
+    parts = urlsplit(url)
+    if parts.password:
+        host = parts.hostname or ""
+        if parts.port:
+            host += f":{parts.port}"
+        return parts._replace(netloc=f"{parts.username}:***@{host}").geturl()
+    return url
+
+
+def kirim_notifikasi_pembayaran(config, user_id, jumlah):
+    """Kirim notifikasi ke payment gateway eksternal."""
     response = requests.post(
-        PAYMENT_API_URL,
-        headers={"Authorization": f"Bearer {PAYMENT_API_KEY}"},
+        config["payment_api_url"],
+        headers={"Authorization": f"Bearer {config['payment_api_key']}"},
         json={"user_id": user_id, "jumlah": jumlah},
-        timeout=30,
+        timeout=10,
     )
     return response.status_code
 
 
-def catat_log(pesan):
-    logging.info(pesan)
+def setup_logging():
+    # Factor XI: log ke stdout, biarkan platform yang mengumpulkannya.
+    logging.basicConfig(
+        stream=sys.stdout,
+        level=os.environ.get("LOG_LEVEL", "INFO").upper(),
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
 
 
 if __name__ == "__main__":
-    print("Menghubungkan ke database:", "Konfigurasi tersedia")
-    catat_log("Aplikasi dimulai")
+    setup_logging()
+    config = load_config()
+    logger.info("Menghubungkan ke database: %s", mask_url(config["database_url"]))
+    logger.info("Aplikasi dimulai")
