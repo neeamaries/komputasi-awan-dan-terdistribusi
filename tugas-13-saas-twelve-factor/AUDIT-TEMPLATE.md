@@ -66,11 +66,10 @@ sehingga tidak ada asumsi struktur folder lokal.
 
 **Perbaikan 2:** Menghilangkan penggunaan `LOG_PATH` dan menggantinya dengan modul `logging` menggunakan `logging.basicConfig(level=logging.INFO)`. Dengan begitu, pencatatan log tidak lagi bergantung pada lokasi file tertentu di komputer developer dan dapat diarahkan melalui standard error. 
 
-
-**Mengapa Environment Variable Lebih Baik daripada Hardcoded:**
-1. **Keamanan & Pencegahan Kebocoran Kredensial:** Kredensial sensitif (`DATABASE_URL`, `PAYMENT_API_KEY`) terpisah dari kode sumber sehingga tidak ikut ter-commit ke Git. *Skenario gagal:* jika repository bersifat publik atau diakses pihak luar, kunci produksi (`sk_live_...`) dan password database di `bad_app.py` langsung bocor dan bisa disalahgunakan.
-2. **Isolasi Antar Lingkungan (*Many Deploys*):** Kode yang sama dapat dijalankan di lingkungan development, test, staging, maupun production hanya dengan mengganti nilai environment variable. *Skenario gagal:* jika URL database produksi ditulis hardcoded di kode, pengujian dari laptop developer berisiko membaca atau merusak data produksi yang sebenarnya.
-3. **Rotasi & Perubahan Konfigurasi Cepat:** Ketika API key diganti atau endpoint berpindah, cukup ubah env var di lingkungan server/container lalu restart tanpa perlu mengedit kode atau membuat commit baru.
+**Mengapa Environment Variable Lebih Baik daripada Hardcoded::**
+1. **Keamanan & Pencegahan Kebocoran Kredensial:** Kredensial seperti `DATABASE_URL` dan `PAYMENT_API_KEY` tidak ditulis langsung dalam kode sehingga mengurangi risiko kebocoran ketika repository dibagikan atau diakses pihak lain.
+2. **Isolasi Antar Lingkungan :** Aplikasi dapat menggunakan kode yang sama untuk development, testing, dan production dengan konfigurasi yang berbeda tanpa harus mengubah kode program.
+3. **Kemudahan Perubahan Konfigurasi:** Perubahan kredensial atau endpoint dapat dilakukan melalui environment variable tanpa perlu mengubah kode sumber dan membuat commit baru.
 
 ## Ringkasan Perubahan di `fixed_app.py`
 | Faktor Twelve-Factor | Pelanggaran di `bad_app.py` | Perbaikan di `fixed_app.py` & Repo | Bukti Terkait |
