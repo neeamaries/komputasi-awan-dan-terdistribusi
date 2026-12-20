@@ -38,6 +38,15 @@ pip install -r requirements.txt
 
 fixed_app.py tetap memakai import requests, tetapi dependency-nya kini terdeklarasi eksplisit dan terkunci, sesuai Factor II.
 
+### Path hardcoded
+
+**Temuan:** `LOG_PATH = "/Users/developer-a/foodgo/logs/app.log"` hanya ada di
+laptop developer A. Di server atau container, `open()` akan melempar
+`FileNotFoundError`.
+
+**Perbaikan:** path dihapus, log ditulis ke stdout lewat modul `logging`
+sehingga tidak ada asumsi struktur folder lokal.
+
 
 ## Factor III — Config
 
