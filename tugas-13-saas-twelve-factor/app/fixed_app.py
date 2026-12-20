@@ -54,7 +54,6 @@ def kirim_notifikasi_pembayaran(config, user_id, jumlah):
 
 
 def setup_logging():
-    # Factor XI: log ke stdout, biarkan platform yang mengumpulkannya.
     logging.basicConfig(
         stream=sys.stdout,
         level=os.environ.get("LOG_LEVEL", "INFO").upper(),
