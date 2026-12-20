@@ -10,6 +10,18 @@
 | Fathir Al Farih | 103072400002 |
 
 ## Ringkasan Hasil Audit
+Audit terhadap `app/bad_app.py` menemukan pelanggaran pada tiga faktor utama Twelve-Factor App yang menyebabkan aplikasi gagal atau tidak aman saat dipindahkan antar lingkungan:
+
+1. **Factor I (Codebase):** Kode sumber masih terikat konfigurasi dan asumsi direktori satu mesin developer, sehingga tidak bisa di-deploy ulang ke lingkungan lain (test/staging/production) tanpa mengedit kode.
+2. **Factor II (Dependencies):** Paket `requests` diimpor tanpa file manifest (`requirements.txt`) dan tanpa penguncian versi, serta tidak dijalankan di virtual environment terisolasi.
+3. **Factor III (Config) & Path Lokal:** Kredensial sensitif (`DATABASE_URL`, `PAYMENT_API_KEY`), URL payment gateway, dan `LOG_PATH` (`/Users/developer-a/...`) ditulis hardcoded di dalam kode.
+
+**Ringkasan Perbaikan (`app/fixed_app.py` & `app/requirements.txt`):**
+- Memindahkan seluruh konfigurasi sensitif dan URL ke environment variable (`DATABASE_URL`, `PAYMENT_API_KEY`, `PAYMENT_API_URL`) dengan validasi wajib saat startup serta penyamaran password di log (`mask_url`).
+- Mengunci seluruh dependency secara eksplisit di `app/requirements.txt` (`requests==2.32.3` dan dependensinya) serta menguji di `venv` baru.
+- Mengganti penulisan log ke file lokal dengan output `stdout` menggunakan modul `logging`.
+
+Laporan pemetaan lengkap tersedia di [`AUDIT-TEMPLATE.md`](AUDIT-TEMPLATE.md) dan bukti pengujian tersimpan di folder [`bukti/`](bukti/).
 
 ## Studi Kasus
 
