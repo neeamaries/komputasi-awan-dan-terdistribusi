@@ -63,6 +63,7 @@ sehingga tidak ada asumsi struktur folder lokal.
 **Perbaikan 1:** Memindahkan konfigurasi tersebut ke environment variable menggunakan `os.getnenv()`, yaitu `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_API_URL`. Selain itu, ditambahkan validasi juga untuk memastikan bahwa konfigurasi wajib sudah diatur sebelum digunakan pada aplikasi. 
 
 **Temuan 2:** Terdapat path lokal yang ditulis langsung pada variabel `LOG_PATH`, yaitu `/Users/developer-a/foodgo/logs/app.log`. Path tersebut bergantung pada struktur direktori dan sistem komputer developer sehingga belum tentu tersedia ketika aplikasi digunakan di lingkungan lain. 
+
 **Perbaikan 2:** Menghilangkan penggunaan `LOG_PATH` dan menggantinya dengan modul `logging` menggunakan `logging.basicConfig(level=logging.INFO)`. Dengan begitu, pencatatan log tidak lagi bergantung pada lokasi file tertentu di komputer developer dan dapat diarahkan melalui standard error. 
 
 
