@@ -1,10 +1,17 @@
 # Jurnal Proses — Tugas 12
 
 ## Platform PaaS dipilih
-- Nama platform & alasan: ...
+- Nama platform : Deploy (PythonAnywhere) 
+- Alasan : 
+1. Awalnya mencoba Render, tetapi kartu ditolak, lalu pindah ke PythonAnywhere.
+2. git clone dengan URL /tree/... gagal. Solusi: clone URL repo, lalu git checkout jawaban.
+3. cd ke folder app gagal karena belum masuk folder repo dan branch yang benar.
+4. Membuat virtualenv foodgo (Python 3.10) dan install requirements.
+5. Membuat web app (Manual configuration), mengisi Source code, Virtualenv, Force HTTPS.
+6. Mengedit file WSGI, lalu Reload.
 
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: ...
+- Error build/start yang ditemui dan cara mengatasinya: Error hanya terjadi pada waktu mencoba deploy pada Render, web tetap meminta detail kartu kredit meski menggunakan instances gratis
 
 ## Link aplikasi aktif
 - ...
