@@ -14,7 +14,8 @@
 - Error build/start yang ditemui dan cara mengatasinya: Error hanya terjadi pada waktu mencoba deploy pada Render, web tetap meminta detail kartu kredit meski menggunakan instances gratis
 
 ## Link aplikasi aktif
-- ...
+- URL: https://reykaminari.pythonanywhere.com
+- Health check: https://reykaminari.pythonanywhere.com/health
 
 ## Log Penggunaan AI (Level 2)
 
