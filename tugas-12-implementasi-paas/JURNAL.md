@@ -18,7 +18,7 @@
 ## Link aplikasi aktif
 - URL: https://reykaminari.pythonanywhere.com
 - Health check: https://reykaminari.pythonanywhere.com/health
-
+- `Notes : web kadaluarsa pada Sunday 24 January 2027`
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
