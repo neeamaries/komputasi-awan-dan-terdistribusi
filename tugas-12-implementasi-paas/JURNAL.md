@@ -11,7 +11,9 @@
 6. Mengedit file WSGI, lalu Reload.
 
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: Error hanya terjadi pada waktu mencoba deploy pada Render, web tetap meminta detail kartu kredit meski menggunakan instances gratis
+- Error build/start yang ditemui dan cara mengatasinya:
+1. Error hanya terjadi pada waktu mencoba deploy pada Render, web tetap meminta detail kartu kredit meski menggunakan instances gratis
+2. PhytonAnywhere memiiki ui yang cukup plain sehingga membingungkan untuk digunakan, akhirnya mencari pada internet untuk step by step tutorial
 
 ## Link aplikasi aktif
 - URL: https://reykaminari.pythonanywhere.com
