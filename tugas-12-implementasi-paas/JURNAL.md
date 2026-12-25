@@ -20,4 +20,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 25/12/2026 | Gemini AI | Jelaskan secara umum perbedaan tanggung jawab pengguna vs penyedia pada IaaS dan PaaS, serta kerangka tabel tanggung jawab | Menjelaskan konsep Shared Responsibility per lapisan (OS, web server, TLS, kode) dan menyarankan struktur tabel perbandingan | Membaca `app.py` dan kondisi PythonAnywhere sendiri, lalu menulis isi tabel, paragraf Shared Responsibility, dan bagian library OS khusus dengan kalimat sendiri |
