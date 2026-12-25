@@ -4,6 +4,15 @@
 - Nama platform : Deploy `(PythonAnywhere)` 
 - Alasan : Awalnya mencoba `Render`, tetapi kartu ditolak, lalu pindah ke PythonAnywhere dan dapat menlakukan deploy web dengan berhasil.
 
+###  Deploy (PythonAnywhere)
+1. Awalnya mencoba Render, tetapi kartu ditolak, lalu pindah ke PythonAnywhere.
+2. git clone dengan URL /tree/... gagal, solusi yang didapat adalah clone URL repo, lalu git checkout jawaban.
+3. cd ke folder app gagal karena belum masuk folder repo dan branch yang benar.
+4. Membuat virtualenv foodgo (Python 3.10) dan install requirements.
+5. Membuat web app (Manual configuration), mengisi Source code, Virtualenv, Force HTTPS.
+6. Mengedit file WSGI, lalu Reload.
+
+
 ## Kendala saat deploy
 ### Error build/start yang ditemui dan cara mengatasinya:
 1. Error hanya terjadi pada waktu mencoba deploy pada `Render`, web tetap meminta detail kartu kredit meski menggunakan instances gratis
