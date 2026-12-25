@@ -10,9 +10,16 @@
 | Fathir Al Farih | 103072400002 |
 
 ## 1. Link Aplikasi Aktif dan Screenshot
-- **URL publik:** [https://...]
-- **Platform:** [Render / PythonAnywhere]
+- **URL publik:** [https://reykaminari.pythonanywhere.com](https://reykaminari.pythonanywhere.com)
+- **Health check:** [https://reykaminari.pythonanywhere.com/health](https://reykaminari.pythonanywhere.com/health)
+- **Platform:** [PythonAnywhere (free tier "Beginner", tanpa kartu kredit)]
+- **Masa aktif:** sampai 24 Januari 2027
 
+**Dashboard PythonAnywhere:**
+![Web tab](bukti/Bukti%20web%20tab%20PhytonAnywhere.png)
+![Web tab (2)](bukti/Bukti%20web%20tab%20PhytonAnywhere%20(2).png)
+![Konfigurasi WSGI](bukti/Bukti%20config%20WSGI%20PhytonAnywhere.png)
+![Error log](bukti/Bukti%20error%20log%20PhytonAnywhere.png)
 
 ## 2. Tabel Tanggung Jawab Kami vs Platform
 
