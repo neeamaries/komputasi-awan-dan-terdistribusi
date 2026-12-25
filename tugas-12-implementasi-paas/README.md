@@ -18,19 +18,37 @@
 
 | Aspek | Tanggung jawab kami | Tanggung jawab platform |
 |---|---|---|
-| OS dan patching keamanan | ___ | ___ |
-| Instalasi web server | ___ | ___ |
-| Konfigurasi port | Menyesuaikan kode aplikasi agar menggunakan port dari environment variable PORT, dengan nilai default 5000 jika variabel tidak tersedia. | ___ |
-| TLS/HTTPS | ___ | ___ |
-| Kode aplikasi | Mengembangkan aplikasi Flask, melengkapi halaman utama yang menampilkan nama kelompok dan waktu server, serta membuat endpoint /health untuk memeriksa status aplikasi. | ___ |
+| OS dan patching keamanan | Tidak mengurus OS server. Kami hanya menjaga versi dependency Python di `requirements.txt` agar tidak memakai versi yang rentan. | PythonAnywhere memelihara sistem operasi server dan menerapkan patch keamanannya. |
+| Instalasi web server | Menyediakan objek Flask `app` yang akan dipanggil server, dan mengatur WSGI configuration di dashboard. | Menyediakan, meng-install, dan menjalankan web server (WSGI) tempat aplikasi berjalan. |
+| Konfigurasi port | Menyesuaikan kode aplikasi agar menggunakan port dari environment variable PORT, dengan nilai default 5000 jika variabel tidak tersedia. | Menentukan port internal dan meneruskan trafik publik (80/443) ke aplikasi kami. |
+| TLS/HTTPS | Tidak perlu membuat atau memasang sertifikat. Kami hanya perlu memakai URL `https://`. | Menyediakan dan memperbarui sertifikat TLS otomatis pada domain `*.pythonanywhere.com`. |
+| Kode aplikasi | Mengembangkan aplikasi Flask, melengkapi halaman utama yang menampilkan nama kelompok dan waktu server, serta membuat endpoint /health untuk memeriksa status aplikasi. |  Hanya menjalankan kode kami. Platform tidak bertanggung jawab atas logika, bug, atau keamanan kode aplikasi. |
 
-[Satu paragraf: kaitkan tabel ke Shared Responsibility.]
-
+Tabel di atas mencerminkan model *Shared Responsibility*: tanggung jawab dibagi
+berdasarkan lapisan. Pada PaaS, platform memegang lapisan bawah, yaitu infrastruktur,
+OS beserta patching-nya, web server, jaringan, dan TLS. Kami hanya memegang lapisan
+atas, yaitu kode aplikasi, dependency, dan konfigurasinya. Dibanding IaaS di Tugas 11,
+kami tidak lagi meng-install paket dengan `apt`, mengatur `cron`, atau memelihara
+sistem operasi sendiri, sehingga tim bisa fokus menulis kode. Namun tanggung jawab kami
+tidak hilang sepenuhnya: keamanan kode, pengelolaan kredensial, dan data aplikasi tetap
+menjadi urusan kami.
 
 ## 3. Library OS Khusus yang Tidak Didukung PaaS
-[Apa yang terjadi bila aplikasi butuh library sistem operasi atau driver khusus yang
-tidak didukung platform, dan kapan IaaS atau kontainer custom (Tugas 11) lebih
-tepat dibanding PaaS.]
+Jika aplikasi membutuhkan library sistem operasi atau driver khusus (misalnya paket
+native seperti pustaka pemrosesan gambar/video tertentu, driver perangkat, atau versi
+library C tertentu), PaaS tidak bisa memenuhinya. Kami tidak punya akses root untuk
+meng-install paket OS, dan lingkungan runtime hanya menyediakan paket yang sudah
+disiapkan platform. Di PythonAnywhere free tier, kami hanya bisa memakai paket Python
+yang tersedia lewat `pip` serta akses internet keluar yang terbatas. Akibatnya,
+deploy bisa gagal saat build/start (mis. `ImportError` atau library tidak ditemukan)
+dan kami tidak bisa memperbaikinya sendiri tanpa dukungan platform.
+
+Dalam kondisi seperti itu, **IaaS atau kontainer custom (Tugas 11) lebih tepat**,
+karena kami bebas memilih base image, meng-install paket OS lewat `Dockerfile`,
+dan mengatur konfigurasi sistem, kernel, serta service yang dibutuhkan. Syaratnya,
+tanggung jawab patching OS, keamanan, dan monitoring berpindah ke tim kami. PaaS
+lebih cocok untuk aplikasi web standar yang hanya butuh runtime Python; IaaS/kontainer
+custom lebih cocok untuk kebutuhan lingkungan yang spesifik.
 
 ## Studi Kasus
 
