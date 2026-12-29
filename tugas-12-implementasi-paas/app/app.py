@@ -10,7 +10,6 @@ app = Flask(__name__)
 
 NAMA_KELOMPOK = "Kelompok 5"
 
-
 @app.route("/")
 def index():
     # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan

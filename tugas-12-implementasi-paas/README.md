@@ -15,6 +15,7 @@
 - **Platform:** [PythonAnywhere (free tier "Beginner", tanpa kartu kredit)]
 - **Masa aktif:** sampai 24 Januari 2027
 
+
 **Dashboard PythonAnywhere:**
 ![Web tab](bukti/Bukti%20web%20tab%20PhytonAnywhere.png)
 ![Web tab (2)](bukti/Bukti%20web%20tab%20PhytonAnywhere%20(2).png)

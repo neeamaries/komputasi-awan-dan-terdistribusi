@@ -19,6 +19,7 @@
 2. `PhytonAnywhere` memiiki ui yang cukup plain sehingga membingungkan untuk digunakan, akhirnya mencari pada internet untuk step by step tutorial
 3. git clone dengan URL /tree/... gagal, kemudian mencoba clone URL repo, lalu git checkout jawaban dan berhasil.
 
+
 ## Link aplikasi aktif
 - URL: https://reykaminari.pythonanywhere.com
 - Health check: https://reykaminari.pythonanywhere.com/health
